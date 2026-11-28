@@ -213,6 +213,12 @@ details.ans[open] summary:before{content:"−"}
 .num-card span{font-size:11.5px;color:var(--muted)}
 
 /* 押题 */
+.hw-list{list-style:none;padding:0;margin:6px 0}
+.hw-list li{position:relative;padding:8px 12px 8px 42px;background:var(--bg2);border:1px solid var(--rule);border-radius:8px;margin-bottom:6px;font-size:13.6px}
+.hw-list li:before{content:attr(data-no);position:absolute;left:11px;top:8px;font-family:"Cascadia Code",Consolas,monospace;font-size:11px;font-weight:800;color:var(--accent2)}
+.hw-list li b{color:#1b2430}
+.hw-list li span{display:block;font-size:12.6px;color:#4a5563;margin-top:3px}
+.hw-list li span em{font-style:normal;color:var(--accent2);font-weight:700}
 .predict-list{counter-reset:pr;list-style:none;padding:0;margin:8px 0}
 .predict-list li{counter-increment:pr;position:relative;padding:9px 12px 9px 42px;background:var(--bg2);border:1px solid var(--rule);border-radius:8px;margin-bottom:7px;font-size:13.6px}
 .predict-list li:before{content:"P" counter(pr);position:absolute;left:11px;top:9px;font-family:"Cascadia Code",Consolas,monospace;font-size:11px;font-weight:800;color:var(--accent2)}
@@ -303,10 +309,11 @@ footer p{margin:4px 0 0;line-height:1.7}
     <nav class="nav">
       <a href="#codes"><span class="n">10</span>标准库编程套路</a>
       <a href="#numbers"><span class="n">11</span>数字速记</a>
-      <a href="#traps"><span class="n">12</span>15 个易错点</a>
+      <a href="#traps"><span class="n">12</span>19 个易错点</a>
       <a href="#skip"><span class="n">13</span>不考清单</a>
-      <a href="#predict"><span class="n">14</span>押题 20 题</a>
-      <a href="#bank"><span class="n">15</span>配套题库</a>
+      <a href="#predict"><span class="n">14</span>押题 23 题</a>
+      <a href="#hw"><span class="n">15</span>五套作业原题</a>
+      <a href="#bank"><span class="n">16</span>配套题库</a>
     </nav>
   </div>
   <div class="side-foot">
@@ -2480,10 +2487,129 @@ void XXX_IRQHandler(void)
   </ol>
 </section>
 
+
+<!-- ================= 五套作业原题 ================= -->
+<section id="hw">
+  <div class="sec-head">
+    <div class="left"><span class="sec-num">15 / HW</span><h2>五套作业原题（79 题对照）</h2></div>
+    <div class="meta">第一～五次作业 · 题干 + 标准答案</div>
+  </div>
+  <div class="note"><b>用法：</b>作业已全部 100 分，这里按原题顺序把 79 道题的题干和标准答案并排列出，用来核对「网页有没有漏」以及考前快速过一遍。片选线三种叫法：<b>SS / CS / NSS</b>，作业填空写 <b>SS</b>，库函数参数写 <b>SPI_NSS_Soft</b>。</div>
+
+  <article class="k-card">
+    <div class="k-head"><h3>第一章作业（9 题：4 单选 + 2 多选 + 3 论述）</h3><span class="badge s">已提交 · 待批阅</span></div>
+    <ol class="hw-list">
+      <li data-no="1"><b>单选｜嵌入式系统定义与核心特性，描述错误的是</b><span><em>B</em>「强调通用性和强可扩展性」错——嵌入式是专用性为主，其余三项（应用为中心、可裁剪、软硬件紧密集成）都正确。</span></li>
+      <li data-no="2"><b>单选｜哈佛体系结构描述正确的是</b><span><em>B</em> 指令与数据分开存储，取指与取数可并行，性能更高；A、C 是冯诺依曼特点，D 错（x86 是冯氏代表）。</span></li>
+      <li data-no="3"><b>单选｜无操作系统时完成上电自检、存储映射、时钟与外设初始化的模块</b><span><em>C</em> 引导程序（BIOS/Bootloader），一般用汇编编写，之后才运行 C 应用程序。</span></li>
+      <li data-no="4"><b>单选｜不属于课程介绍的典型嵌入式开源硬件/生态</b><span><em>D</em> Windows 11；课程列的是 RISC-V、树莓派、Arduino、MicroPython。</span></li>
+      <li data-no="5"><b>多选｜完整嵌入式系统的分层结构包含</b><span><em>ABCD</em> 硬件层、中间层、系统层、应用层四层。见 1.4。</span></li>
+      <li data-no="6"><b>多选｜属于嵌入式系统典型特点的有</b><span><em>ABC</em> 专用性强、三小一高、实时性；D「技术门槛低、无需专用工具」错——嵌入式是技术密集型。</span></li>
+      <li data-no="7"><b>论述｜谈谈你对嵌入式系统及其发展的认识</b><span>按 1.11b 四段写：定义 → 三个阶段（单片机、微控制器+RTOS、物联网与边缘智能）→ 资源约束下做权衡的体会 → 低功耗/边缘 AI/安全可信/RISC-V 趋势与应用。</span></li>
+      <li data-no="8"><b>论述｜哈佛结构与冯诺依曼结构的差异与优缺点</b><span>按 1.6 的表答：8 个维度（存储组织、总线、地址空间、取指取数、位宽、程序加载、硬件复杂度、典型应用）+ 两组优缺点，冯氏瓶颈与哈佛面积成本是必写点。</span></li>
+      <li data-no="9"><b>论述｜嵌入式系统的定义、组成及特点</b><span>定义一句写全；组成四部分（嵌入式微处理器、外围硬件设备、嵌入式操作系统、用户应用程序）；特点 6 条（专用性、可裁剪、实时性、高可靠、生命周期长、技术密集），可加三小一高、软件固化、不具备自举开发能力。见 1.1/1.2/1.3。</span></li>
+    </ol>
+  </article>
+
+  <article class="k-card">
+    <div class="k-head"><h3>第二章作业（12 题：3 单选 + 3 多选 + 2 填空 + 2 判断 + 2 简答）</h3><span class="badge s">100 分</span></div>
+    <ol class="hw-list">
+      <li data-no="1"><b>单选｜工作模式与特权级，描述正确的是</b><span><em>B</em> 复位后进入线程模式+特权级；Handler 恒为特权级；用户级不能访问 SCS 等特殊功能寄存器。见 2.5。</span></li>
+      <li data-no="2"><b>单选｜属于微控制器型、低功耗低成本的内核</b><span><em>C</em> Cortex-M；A 高端应用、B 高实时、D 云端。</span></li>
+      <li data-no="3"><b>单选｜默认用于 OS 内核和异常处理的堆栈指针</b><span><em>B</em> MSP；PSP 给用户应用，R15 是 PC。</span></li>
+      <li data-no="4"><b>多选｜RISC 指令集特点</b><span><em>ABC</em> 定长指令、寻址方式少、单周期便于流水线、大量使用寄存器；D「指令丰富、存储器操作多」是 CISC。见 2.7。</span></li>
+      <li data-no="5"><b>多选｜属于 Cortex-M3 内核部分的组件</b><span><em>ABC</em> NVIC、SYSTICK、MPU（还有 CM3Core、总线矩阵）；SWJ-DP 属调试系统。见 2.2。</span></li>
+      <li data-no="6"><b>多选｜ARM 产品线与应用领域匹配</b><span><em>ABC</em> Cortex-R 实时、SecurCore 物理安全、Ethos 机器学习推理；D 错，低功耗 MCU 是 Cortex-M 的定位。</span></li>
+      <li data-no="7"><b>填空｜作为程序计数器 PC 的寄存器</b><span><em>R15</em>（R14=LR，R13=SP）。</span></li>
+      <li data-no="8"><b>填空｜Cortex-M3 总线结构中的高速总线</b><span><em>AHB</em>，低速外设总线是 APB，类比北桥/南桥。见 2.3。</span></li>
+      <li data-no="9"><b>判断｜ARM 只做 IP 授权、不生产芯片</b><span><em>对</em>。收取授权费与版税，由芯片厂商流片。</span></li>
+      <li data-no="10"><b>判断｜Cortex-M3 同时支持 ARM 与 Thumb 并需频繁切换</b><span><em>错</em>。用 Thumb-2，16 位代码密度 + 32 位性能，无需切换。见 2.13。</span></li>
+      <li data-no="11"><b>简答｜双堆栈机制及两个堆栈指针的适用场景</b><span>Banked 机制、任一时刻只用一个（SPSEL 选择）；MSP 给内核与异常、PSP 给用户任务；最低两位为 0 保证字对齐。见 2.4。</span></li>
+      <li data-no="12"><b>简答｜从指令系统、存储器操作、中断响应比较 CISC 与 RISC</b><span>RISC 指令少而定长、只有 LOAD/STORE 访存、可在指令执行适当位置响应中断；CISC 指令丰富、可直接操作存储器、必须一条指令结束后响应。见 2.7。</span></li>
+    </ol>
+  </article>
+
+  <article class="k-card">
+    <div class="k-head"><h3>第三次作业（12 题：3 单选 + 3 多选 + 3 判断 + 3 简答）</h3><span class="badge s">100 分</span></div>
+    <ol class="hw-list">
+      <li data-no="1"><b>单选｜即将执行但未执行的那条指令的地址</b><span><em>C</em> 中断断点；中断向量是 ISR 入口地址。见第 4 章。</span></li>
+      <li data-no="2"><b>单选｜GPIO 模拟输入模式的正确描述</b><span><em>B</em> TTL 肖特基触发器关闭，引脚直连片上外设，典型用于 A/D 采集。见 3.3。</span></li>
+      <li data-no="3"><b>单选｜两中断抢占优先级相同时</b><span><em>B</em> 不会嵌套；同时到达则高响应（副）优先级先响应。</span></li>
+      <li data-no="4"><b>多选｜GPIO 复用功能与重映射</b><span><em>ABC</em> 引脚可 AF 复用、重映射可换到备用引脚、USART2 默认 PA2/PA3 可重映射到 PD5/PD6；D 错。</span></li>
+      <li data-no="5"><b>多选｜属于 GPIO 输入类工作模式</b><span><em>ABD</em> 浮空、上拉、模拟输入（还有下拉）；推挽输出属输出类。</span></li>
+      <li data-no="6"><b>多选｜属于中断技术特点或应用意义</b><span><em>ABC</em> 并行处理、实时处理、故障处理；D 错，ISR 由随机事件触发，不是主程序预先调用。</span></li>
+      <li data-no="7"><b>判断｜高抢占优先级可打断低抢占优先级形成嵌套</b><span><em>对</em>。抢占决定嵌套权限。</span></li>
+      <li data-no="8"><b>判断｜ISR 与普通函数一样由主程序预先调用</b><span><em>错</em>。ISR 由中断事件触发、名字固定、无参无返回。见第 4 章。</span></li>
+      <li data-no="9"><b>判断｜每个 GPIO 端口 16 个引脚，编号 0～15</b><span><em>对</em>。GPIOB 为 PB0～PB15。</span></li>
+      <li data-no="10"><b>简答｜抢占优先级与响应优先级的作用及嵌套规则</b><span>抢占决定能否打断（可嵌套），响应只在同抢占级下决定同时到达的先后（不能嵌套）；优先级数值越小越高；Reset/NMI/HardFault 为负且不可调。</span></li>
+      <li data-no="11"><b>简答｜推挽输出与开漏输出的差异</b><span>推挽 P-MOS+N-MOS 互补、可主动输出高低电平、驱动强；开漏只有 N-MOS、只能拉低、高电平靠外部上拉，适合线与与电平转换（I2C）。见 3.4。</span></li>
+      <li data-no="12"><b>简答｜GPIO 端口分组规则及端口时钟单独控制的作用</b><span>每 16 个一组、按 A/B/C 命名、端口内 0～15；时钟挂 APB2 可独立开关，只开用到的端口以降功耗，关闭后寄存器不可访问。见 3.1。</span></li>
+    </ol>
+  </article>
+
+  <article class="k-card">
+    <div class="k-head"><h3>第四次作业（22 题：5 单选 + 5 多选 + 5 填空 + 5 判断 + 2 简答）</h3><span class="badge s">100 分</span></div>
+    <ol class="hw-list">
+      <li data-no="1"><b>单选｜SPI 通常需要几根信号线</b><span><em>C</em> 4 根：SCK、MOSI、MISO、SS（片选）。</span></li>
+      <li data-no="2"><b>单选｜I2C 在器件寻址上的主要优势</b><span><em>B</em> 器件地址硬件设定 + 软件寻址，省掉片选线。</span></li>
+      <li data-no="3"><b>单选｜STM32F103 集成 I2C 的主要用途</b><span><em>B</em> 与 EEPROM（24Cxx）、TMP102、BMP180 等 I2C 外设通信。见 05C。</span></li>
+      <li data-no="4"><b>单选｜I2C 由哪家公司提出、最早解决什么问题</b><span><em>B</em> 飞利浦（现恩智浦），解决电视中 CPU 与外设的通信。</span></li>
+      <li data-no="5"><b>单选｜UART 的中文全称</b><span><em>B</em> 通用异步收发/传输器。</span></li>
+      <li data-no="6"><b>多选｜按数据同步方式分类</b><span><em>AB</em> 同步、异步；串行/并行是按传送方式分。</span></li>
+      <li data-no="7"><b>多选｜I2C 相对 UART、SPI 的特点</b><span><em>ABD</em> 两根线、软件寻址、可扩展性强；C「需要片选线」是 SPI 的特点。</span></li>
+      <li data-no="8"><b>多选｜通信的 5 大关键要素</b><span><em>ABC</em> 信源信宿、信道、信息和载体；「协议和接口」是干扰项。见 5.1。</span></li>
+      <li data-no="9"><b>多选｜集成 I2C 接口的模块</b><span><em>ABC</em> 24Cxx、TMP102、OV7670；RS-232 是串口标准。</span></li>
+      <li data-no="10"><b>多选｜按数据传输方向分类</b><span><em>ABC</em> 单工、半双工、全双工；同步是按同步方式分。</span></li>
+      <li data-no="11"><b>填空｜I2C 由哪家公司提出</b><span><em>飞利浦</em>（现恩智浦）。</span></li>
+      <li data-no="12"><b>填空｜SPI 第四根信号线</b><span><em>SS</em>（片选，库函数里叫 NSS，也写 CS）。</span></li>
+      <li data-no="13"><b>填空｜I2C 用几根线完成数据传输</b><span><em>两</em>根：SCL、SDA。填「两」不填「2」。</span></li>
+      <li data-no="14"><b>填空｜按传输方向：单工、____、全双工</b><span><em>半双工通信</em>。</span></li>
+      <li data-no="15"><b>填空｜UART 的中文全称</b><span><em>通用异步收发/传输器</em>。</span></li>
+      <li data-no="16"><b>判断｜I2C 两线、引脚少、硬件简单、可扩展性强</b><span><em>对</em>。已成为事实工业标准。</span></li>
+      <li data-no="17"><b>判断｜I2C 由英特尔提出、用于电视</b><span><em>错</em>。是飞利浦。</span></li>
+      <li data-no="18"><b>判断｜并行通信是一位一位按顺序传送</b><span><em>错</em>。并行是各位同时传送，一位一位的是串行。见 5.1。</span></li>
+      <li data-no="19"><b>判断｜STM32F103 的 I2C 可与 24Cxx 通信</b><span><em>对</em>。两者都集成 I2C 接口。</span></li>
+      <li data-no="20"><b>判断｜UART 是对异步比特流编码解码的设备</b><span><em>对</em>。</span></li>
+      <li data-no="21"><b>简答｜比较 UART、SPI、I2C 的优缺点</b><span>UART 两线全双工异步、简单便宜，但速率低、点对点、无应答；SPI 同步全双工、速率高、协议简单，但片选线多、引脚多、无应答、不支持多主；I2C 两线软件寻址、可多主多从、扩展性强，但半双工、速率低于 SPI、上拉电容限制距离。见 5.x 对比表。</span></li>
+      <li data-no="22"><b>简答｜从通信方式、引脚数量、寻址方式、应用场景四维比较</b><span>UART 异步全双工/2 线/点对点无寻址/调试与 GPS 蓝牙；SPI 同步全双工/4 线以上/片选硬件寻址/Flash 与屏与高速 ADC；I2C 同步半双工/2 线/器件地址软件寻址/EEPROM 与传感器与 RTC。</span></li>
+    </ol>
+  </article>
+
+  <article class="k-card">
+    <div class="k-head"><h3>第五次作业（24 题：5 单选 + 5 多选 + 5 填空 + 5 判断 + 4 简答）</h3><span class="badge s">100 分</span></div>
+    <ol class="hw-list">
+      <li data-no="1"><b>单选｜按参数初始化 DMA 通道寄存器的函数</b><span><em>B</em> DMA_Init；DeInit 复位、Cmd 使能、GetCurrDataCounter 读剩余数量。</span></li>
+      <li data-no="2"><b>单选｜DMA 传输结束后控制器会</b><span><em>B</em> 通知外设停止、向 CPU 报告并释放总线控制权。见 7.2。</span></li>
+      <li data-no="3"><b>单选｜不属于 DMA 传输要素</b><span><em>C</em> CPU 主频；四要素是源、目标、数据量、触发信号。</span></li>
+      <li data-no="4"><b>单选｜两通道软件优先级相同</b><span><em>B</em> 编号较小的通道优先（硬件决定）。见 7.5。</span></li>
+      <li data-no="5"><b>单选｜STM32F103ZET6 的 DMA 控制器与通道数</b><span><em>C</em> 2 个控制器共 12 通道（DMA1 7 + DMA2 5）。</span></li>
+      <li data-no="6"><b>多选｜DMA 支持的传输模式</b><span><em>ABC</em> 外设→存储器、存储器→外设、存储器→存储器；不支持外设→外设。见 7.4。</span></li>
+      <li data-no="7"><b>多选｜DMA 特点正确的有</b><span><em>ABC</em> 提高 CPU 利用率、提高传输效率、传输期间独占总线；D 错，实时性极高的场合不适用。见 7.3。</span></li>
+      <li data-no="8"><b>多选｜DMA 通道能产生的中断事件</b><span><em>ABC</em> 传输过半、传输完成、传输出错（HT/TC/TE）。见 7.5b。</span></li>
+      <li data-no="9"><b>多选｜DMA 循环模式的正确说法</b><span><em>ABC</em> 用于循环缓冲区与连续传输、CIRC 位开启、计数到 0 自动重装初值；D 错，通道不关闭。</span></li>
+      <li data-no="10"><b>多选｜DMA 优先权管理</b><span><em>ABC</em> 软件 4 级、在 DMA_CCRx 设置、同优先级编号小者优先；D 错，硬件并非始终高于软件。</span></li>
+      <li data-no="11"><b>填空｜DMA 中文含义</b><span><em>直接内存存取</em>。不能写「直接存储器访问」。</span></li>
+      <li data-no="12"><b>填空｜DMA1 的通道数</b><span><em>7</em>（DMA2 为 5）。</span></li>
+      <li data-no="13"><b>填空｜第 4 个软件优先级等级</b><span><em>低优先级</em>（最高、高、中等、低）。</span></li>
+      <li data-no="14"><b>填空｜使能/禁止指定 DMA 通道的函数</b><span><em>DMA_Cmd</em>。</span></li>
+      <li data-no="15"><b>填空｜传输完成对应的事件标志位</b><span><em>TCIF</em>（过半 HTIF、错误 TEIF）。</span></li>
+      <li data-no="16"><b>判断｜传输错误时硬件自动清 EN 停止该通道</b><span><em>对</em>，并置位 TEIF，若允许则产生中断。见 7.5b。</span></li>
+      <li data-no="17"><b>判断｜DMA 占用与 CPU 相同总线，会明显影响 CPU 速度</b><span><em>错</em>。STM32 多层总线矩阵，DMA 走 AHB，按课程口径不影响 CPU 运行速度。</span></li>
+      <li data-no="18"><b>判断｜存储器之间传输只能用 DMA1 通道</b><span><em>错</em>。可用任意控制器的任意通道。</span></li>
+      <li data-no="19"><b>判断｜可编程 DMA 传输数量最大 65535</b><span><em>对</em>。见 7.4。</span></li>
+      <li data-no="20"><b>判断｜DMA 由控制器直接控制总线、不需 CPU 中转</b><span><em>对</em>，但涉及总线控制权转移。见 7.1。</span></li>
+      <li data-no="21"><b>简答｜DMA 通道可产生哪些中断？传输错误硬件如何处理</b><span>HT/TC/TE 三种，标志 HTIF/TCIF/TEIF，使能 HTIE/TCIE/TEIE，逻辑或成一个中断请求；出错硬件清 DMA_CCRx 的 EN 停止通道并置 TEIF；软件清标志后需重新 DeInit+Init+Cmd 才能恢复。见 7.5b。</span></li>
+      <li data-no="22"><b>简答｜DMA 的两种工作模式及循环模式特点</b><span>普通模式（传完关闭通道）与循环模式（CIRC 位开启、计数归零自动重装初值、通道保持使能、无需 CPU 干预）；典型用于 ADC 连续采样、串口连续收发、音频流。</span></li>
+      <li data-no="23"><b>简答｜DMA 基本原理与一次完整传输的要素</b><span>控制器接管总线、在外设与存储器间建立直接通道，CPU 只在过半/完成时响应一次中断；要素：传输源、传输目标、传输数据量、触发信号（可补传输方向、数据宽度、地址自增、优先级、模式）。见 7.1/7.2。</span></li>
+      <li data-no="24"><b>简答｜DMA 的优先级管理机制</b><span>两级：软件优先级在 DMA_CCRx 的 PL 位设 4 级（最高/高/中等/低）；软件相同则由硬件按通道编号判定，编号越小优先级越高（通道 2 优于通道 4）。见 7.5。</span></li>
+    </ol>
+  </article>
+</section>
+
 <!-- ================= 题库 ================= -->
 <section id="bank">
   <div class="sec-head">
-    <div class="left"><span class="sec-num">15 / BANK</span><h2>配套题库</h2></div>
+    <div class="left"><span class="sec-num">16 / BANK</span><h2>配套题库</h2></div>
     <div class="meta">选择 / 填空 / 程序填空 / 简答 / 计算 / 综合</div>
   </div>
 
