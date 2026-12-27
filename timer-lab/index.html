@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between two edges · Timer lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:940px;padding:5vh 5vw;font:17px/1.55 system-ui,sans-serif;background:#faf7ef;color:#112e30}
+header{border-bottom:2px solid;padding-bottom:1em;display:flex;justify-content:space-between}header,b,label,button{font-size:14px;font-weight:700}
+h1{font:normal clamp(38px,6vw,70px)/1.05 Georgia;margin:.45em 0}p{max-width:68ch}section{padding:1em 0}
+fieldset{display:flex;gap:8px;flex-wrap:wrap;padding:0;border:none;margin:1em 0}label{flex:1;min-width:100px}
+input,button{display:block;color:inherit;padding:11px;border:1px solid #809792;border-radius:6px;background:white}
+input{width:100%;font:20px monospace;margin-top:6px}button{display:inline-block;cursor:pointer;margin:4px 5px 0 0}
+button:hover,button:focus-visible{background:#ffcb7b}#result{background:#10373a;padding:1.3rem;color:white;border-radius:12px}
+h2{margin:0;color:#ffcb7b;font-size:clamp(20px,4vw,32px)}#result p{margin:5px 0}#result{overflow-wrap:anywhere}
+.bar{height:12px;background:#38585a;margin:6px 0 15px;border-radius:6px;overflow:hidden}.bar div{background:#78decc;height:100%;min-width:2px}
+footer{border-top:1px solid #809792;margin-top:1em;padding-top:15px;font-size:14px}code{font-size:16px}
+</style>
+<header><span>TIMER LAB &nbsp; / &nbsp; 01</span><span>输入捕获实验</span></header>
+<h1>Between two edges</h1>
+<p>A counter reads <strong>990</strong>, then <strong>10</strong>. Did 20 ticks pass? Change just the latest allowed arrival by one tick and watch a second history become possible.</p>
+<button data-max="19">19 · Impossible</button><button data-max="1019">1,019 · Unique</button><button data-max="1020">1,020 · Ambiguous</button><button data-max="1000000000000000000000000000000">10³⁰ · Large window</button>
+<fieldset><label>ARR · 重装值<input value="999"></label><label>Start · 起点<input value="990"></label><label>End · 终点<input value="10"></label><label>Min · 最少拍数<input value="1"></label><label>Max · 最多拍数<input value="1020"></label></fieldset>
+<div id="result" aria-live="polite"></div>
+<section><strong>What to ask next · 还缺什么信息？</strong>
+<p id="next"></p><code>period = ARR + 1 &nbsp; · &nbsp; end = (start + ticks) mod period</code>
+<p>计数器从 0 数到 ARR，再回到 0。终点相同，经过的时间可能相差若干整圈。下限和上限都包含在内，横条按最多拍数缩放，仅显示最早两条可行轨迹。</p></section>
+<footer>Assumes ordered edges at least one tick apart on a continuously running upcounter. Exclude missed events, resets, gating and changes of clock or reload value. Tick counts are discrete. For a 1 MHz counter each tick is nominally 1 µs. Synthetic data · Offline · Apache-2.0</footer>
+<script>
+function intervals(arr,a,b,lo,hi) {
+  if (![arr,a,b,lo,hi].every(x=>typeof x==='bigint')) throw TypeError('Use bigint ticks');
+  if (arr<1n || a<0n || b<0n || a>arr || b>arr || lo<1n || hi<lo)
+    throw RangeError('Expected ARR >= 1, captures in 0..ARR, 1 <= min <= max');
+  const period=arr+1n;
+  const residue=(b-a+period)%period;
+  const first=lo+(residue-lo%period+period)%period;
+  const count=first>hi ? 0n : (hi-first)/period+1n;
+  const traces=[];
+  for(let i=0n;i<count && i<2n;i++){
+    const ticks=first+i*period;
+    traces.push({ticks,crossings:(a+ticks)/period,end:(a+ticks)%period});
+  }
+  return {status:count===0n?'inconsistent':count===1n?'unique':'ambiguous',
+    period,residue,count,traces,last:count?first+(count-1n)*period:null};
+}
+const inputs=[...document.querySelectorAll('input')],panel=document.querySelector('#result'),hint=document.querySelector('#next');
+function draw(){
+ panel.replaceChildren();hint.textContent='';
+ try{
+  const args=inputs.map(x=>{if(!/^\d{1,40}$/.test(x.value))throw Error('Enter 1–40 decimal digits.');return BigInt(x.value)});
+  const r=intervals(...args);
+  const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;panel.append(e);return e};
+  add('h2',({unique:'Unique · 唯一解',inconsistent:'Inconsistent · 无解',ambiguous:'Ambiguous · 多解'})[r.status]);
+  add('p',r.count+' possible interval(s) · period '+r.period+' · residue '+r.residue);
+  for (const t of r.traces){
+   add('b',args[1]+' + '+t.ticks+' ticks → '+t.end+'  /  '+t.crossings+' zero crossing(s)');
+   const bar=add('div','');bar.className='bar';const ink=document.createElement('div');ink.style.width=Number(t.ticks*10000n/args[4])/100+'%';bar.append(ink);
+  }
+  hint.textContent={ambiguous:'Ask for tighter timing bounds or synchronized overflow counts. Do not select the shortest interval by default.',unique:'Check that the bounds are independently justified before converting ticks to time.',inconsistent:'Check the time window, edge order, reload register and capture mode.'}[r.status];
+ }catch(e){panel.textContent=e.message}
+}
+inputs.forEach(x=>x.addEventListener('input',draw));
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{inputs.forEach((x,i)=>x.value=['999','990','10','1',b.dataset.max][i]);draw()});draw();
+</script></html>
