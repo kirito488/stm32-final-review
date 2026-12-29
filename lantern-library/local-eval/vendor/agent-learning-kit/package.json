@@ -1,0 +1,76 @@
+{
+  "name": "@future-agi/agent-learning-kit",
+  "version": "0.4.1",
+  "description": "Future AGI TypeScript SDK for LLM and agent evaluation (cloud, local and hybrid)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/esm/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js"
+    },
+    "./evals": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js"
+    },
+    "./evals/local": {
+      "types": "./dist/esm/local/index.d.ts",
+      "import": "./dist/esm/local/index.js"
+    },
+    "./local": {
+      "types": "./dist/esm/local/index.d.ts",
+      "import": "./dist/esm/local/index.js"
+    }
+  },
+  "sideEffects": true,
+  "files": [
+    "dist/esm/**/*.js",
+    "dist/esm/**/*.d.ts",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "keywords": [
+    "ai",
+    "ai-agents",
+    "evaluation",
+    "agent-evaluation",
+    "genai",
+    "machine-learning",
+    "typescript",
+    "model-evaluation",
+    "accuracy",
+    "esm",
+    "esnext"
+  ],
+  "author": "Future AGI <hello@futureagi.io>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/future-agi/agent-learning-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/future-agi/agent-learning-kit/issues"
+  },
+  "homepage": "https://github.com/future-agi/agent-learning-kit#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentelemetry/api": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@traceai/fi-core": "^0.1.16",
+    "axios": "^1.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

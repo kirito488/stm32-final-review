@@ -1,0 +1,42 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "seeds": 70,
+      "wins": {
+        "planner": 70,
+        "greedy": 65,
+        "idle": 0,
+        "claim": 0
+      },
+      "gap": 50,
+      "example": "F1-25441"
+    },
+    {
+      "level": 2,
+      "seeds": 70,
+      "wins": {
+        "planner": 70,
+        "greedy": 41,
+        "idle": 0,
+        "claim": 0
+      },
+      "gap": 64,
+      "example": "F2-23884"
+    },
+    {
+      "level": 3,
+      "seeds": 70,
+      "wins": {
+        "planner": 70,
+        "greedy": 25,
+        "idle": 0,
+        "claim": 0
+      },
+      "gap": 110,
+      "example": "F3-31150"
+    }
+  ],
+  "rejections": 600,
+  "shifted": 70
+}

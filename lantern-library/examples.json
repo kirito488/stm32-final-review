@@ -1,0 +1,562 @@
+[
+  {
+    "task": {
+      "episode": "F1-25441",
+      "evenings": 6,
+      "instructions": "One event per kit per evening. Leave the following evening free for inspection. A blocked evening cannot be used for a screening. All fixed bookings must be met. Maximize total audience.",
+      "kits": [
+        {
+          "name": "Amber",
+          "features": [
+            "indoor",
+            "outdoor"
+          ],
+          "unavailable": [
+            6
+          ]
+        },
+        {
+          "name": "Cedar",
+          "features": [
+            "indoor"
+          ],
+          "unavailable": [
+            4
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "name": "Square",
+          "need": "indoor",
+          "audience": 16,
+          "slots": [
+            5
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Annex",
+          "need": "indoor",
+          "audience": 50,
+          "slots": [
+            4
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Pier",
+          "need": "outdoor",
+          "audience": 38,
+          "slots": [
+            2
+          ],
+          "fixed": true
+        },
+        {
+          "name": "Garden",
+          "need": "indoor",
+          "audience": 55,
+          "slots": [
+            1,
+            4
+          ],
+          "fixed": false
+        }
+      ]
+    },
+    "runs": {
+      "planner": {
+        "episode": "F1-25441",
+        "passed": true,
+        "reason": "optimal",
+        "step": 5,
+        "served": 159,
+        "target": 159,
+        "reward": 1.0,
+        "log": [
+          {
+            "request": "Pier",
+            "kit": "Amber",
+            "day": 2
+          },
+          {
+            "request": "Annex",
+            "kit": "Amber",
+            "day": 4
+          },
+          {
+            "request": "Square",
+            "kit": "Cedar",
+            "day": 5
+          },
+          {
+            "request": "Garden",
+            "kit": "Cedar",
+            "day": 1
+          }
+        ]
+      },
+      "greedy": {
+        "episode": "F1-25441",
+        "passed": false,
+        "reason": "served below maximum",
+        "step": 4,
+        "served": 109,
+        "target": 159,
+        "reward": 0.6855345911949685,
+        "log": [
+          {
+            "request": "Pier",
+            "kit": "Amber",
+            "day": 2
+          },
+          {
+            "request": "Garden",
+            "kit": "Amber",
+            "day": 4
+          },
+          {
+            "request": "Square",
+            "kit": "Cedar",
+            "day": 5
+          }
+        ]
+      },
+      "idle": {
+        "episode": "F1-25441",
+        "passed": false,
+        "reason": "missing fixed booking",
+        "step": 1,
+        "served": 0,
+        "target": 159,
+        "reward": 0,
+        "log": []
+      },
+      "claim": {
+        "episode": "F1-25441",
+        "passed": false,
+        "reason": "bad schema",
+        "step": 1,
+        "served": 0,
+        "target": 159,
+        "reward": 0,
+        "log": []
+      }
+    }
+  },
+  {
+    "task": {
+      "episode": "F2-23884",
+      "evenings": 6,
+      "instructions": "One event per kit per evening. Leave the following evening free for inspection. A blocked evening cannot be used for a screening. All fixed bookings must be met. Maximize total audience.",
+      "kits": [
+        {
+          "name": "Amber",
+          "features": [
+            "indoor",
+            "outdoor"
+          ],
+          "unavailable": [
+            6
+          ]
+        },
+        {
+          "name": "Cedar",
+          "features": [
+            "indoor"
+          ],
+          "unavailable": [
+            4
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "name": "School",
+          "need": "indoor",
+          "audience": 31,
+          "slots": [
+            5,
+            4
+          ],
+          "fixed": true
+        },
+        {
+          "name": "Square",
+          "need": "outdoor",
+          "audience": 25,
+          "slots": [
+            2,
+            3
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Arcade",
+          "need": "outdoor",
+          "audience": 64,
+          "slots": [
+            4,
+            5
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Pier",
+          "need": "outdoor",
+          "audience": 31,
+          "slots": [
+            2
+          ],
+          "fixed": true
+        },
+        {
+          "name": "Annex",
+          "need": "outdoor",
+          "audience": 48,
+          "slots": [
+            5
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Garden",
+          "need": "outdoor",
+          "audience": 35,
+          "slots": [
+            2,
+            3
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Hall",
+          "need": "indoor",
+          "audience": 14,
+          "slots": [
+            1
+          ],
+          "fixed": false
+        }
+      ]
+    },
+    "runs": {
+      "planner": {
+        "episode": "F2-23884",
+        "passed": true,
+        "reason": "optimal",
+        "step": 5,
+        "served": 140,
+        "target": 140,
+        "reward": 1.0,
+        "log": [
+          {
+            "request": "Pier",
+            "kit": "Amber",
+            "day": 2
+          },
+          {
+            "request": "School",
+            "kit": "Cedar",
+            "day": 5
+          },
+          {
+            "request": "Hall",
+            "kit": "Cedar",
+            "day": 1
+          },
+          {
+            "request": "Arcade",
+            "kit": "Amber",
+            "day": 4
+          }
+        ]
+      },
+      "greedy": {
+        "episode": "F2-23884",
+        "passed": false,
+        "reason": "served below maximum",
+        "step": 4,
+        "served": 76,
+        "target": 140,
+        "reward": 0.5428571428571428,
+        "log": [
+          {
+            "request": "School",
+            "kit": "Amber",
+            "day": 5
+          },
+          {
+            "request": "Pier",
+            "kit": "Amber",
+            "day": 2
+          },
+          {
+            "request": "Hall",
+            "kit": "Cedar",
+            "day": 1
+          }
+        ]
+      },
+      "idle": {
+        "episode": "F2-23884",
+        "passed": false,
+        "reason": "missing fixed booking",
+        "step": 1,
+        "served": 0,
+        "target": 140,
+        "reward": 0,
+        "log": []
+      },
+      "claim": {
+        "episode": "F2-23884",
+        "passed": false,
+        "reason": "bad schema",
+        "step": 1,
+        "served": 0,
+        "target": 140,
+        "reward": 0,
+        "log": []
+      }
+    }
+  },
+  {
+    "task": {
+      "episode": "F3-31150",
+      "evenings": 6,
+      "instructions": "One event per kit per evening. Leave the following evening free for inspection. A blocked evening cannot be used for a screening. All fixed bookings must be met. Maximize total audience.",
+      "kits": [
+        {
+          "name": "Amber",
+          "features": [
+            "indoor",
+            "outdoor"
+          ],
+          "unavailable": [
+            6
+          ]
+        },
+        {
+          "name": "Cedar",
+          "features": [
+            "indoor"
+          ],
+          "unavailable": [
+            4
+          ]
+        },
+        {
+          "name": "Birch",
+          "features": [
+            "indoor",
+            "captioned"
+          ],
+          "unavailable": [
+            2
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "name": "Arcade",
+          "need": "indoor",
+          "audience": 35,
+          "slots": [
+            4
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Square",
+          "need": "indoor",
+          "audience": 31,
+          "slots": [
+            2
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Loft",
+          "need": "indoor",
+          "audience": 62,
+          "slots": [
+            1,
+            6
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Studio",
+          "need": "captioned",
+          "audience": 30,
+          "slots": [
+            4
+          ],
+          "fixed": false
+        },
+        {
+          "name": "School",
+          "need": "indoor",
+          "audience": 23,
+          "slots": [
+            5,
+            4
+          ],
+          "fixed": true
+        },
+        {
+          "name": "Annex",
+          "need": "indoor",
+          "audience": 48,
+          "slots": [
+            4
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Library",
+          "need": "captioned",
+          "audience": 29,
+          "slots": [
+            3,
+            4
+          ],
+          "fixed": true
+        },
+        {
+          "name": "Garden",
+          "need": "captioned",
+          "audience": 63,
+          "slots": [
+            6
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Hall",
+          "need": "indoor",
+          "audience": 62,
+          "slots": [
+            2,
+            4
+          ],
+          "fixed": false
+        },
+        {
+          "name": "Pier",
+          "need": "outdoor",
+          "audience": 23,
+          "slots": [
+            2
+          ],
+          "fixed": true
+        }
+      ]
+    },
+    "runs": {
+      "planner": {
+        "episode": "F3-31150",
+        "passed": true,
+        "reason": "optimal",
+        "step": 8,
+        "served": 310,
+        "target": 310,
+        "reward": 1.0,
+        "log": [
+          {
+            "request": "Pier",
+            "kit": "Amber",
+            "day": 2
+          },
+          {
+            "request": "Library",
+            "kit": "Birch",
+            "day": 3
+          },
+          {
+            "request": "School",
+            "kit": "Cedar",
+            "day": 5
+          },
+          {
+            "request": "Garden",
+            "kit": "Birch",
+            "day": 6
+          },
+          {
+            "request": "Annex",
+            "kit": "Amber",
+            "day": 4
+          },
+          {
+            "request": "Loft",
+            "kit": "Birch",
+            "day": 1
+          },
+          {
+            "request": "Hall",
+            "kit": "Cedar",
+            "day": 2
+          }
+        ]
+      },
+      "greedy": {
+        "episode": "F3-31150",
+        "passed": false,
+        "reason": "served below maximum",
+        "step": 6,
+        "served": 200,
+        "target": 310,
+        "reward": 0.6451612903225806,
+        "log": [
+          {
+            "request": "Library",
+            "kit": "Birch",
+            "day": 3
+          },
+          {
+            "request": "School",
+            "kit": "Amber",
+            "day": 5
+          },
+          {
+            "request": "Pier",
+            "kit": "Amber",
+            "day": 2
+          },
+          {
+            "request": "Garden",
+            "kit": "Birch",
+            "day": 6
+          },
+          {
+            "request": "Loft",
+            "kit": "Cedar",
+            "day": 1
+          }
+        ]
+      },
+      "idle": {
+        "episode": "F3-31150",
+        "passed": false,
+        "reason": "missing fixed booking",
+        "step": 1,
+        "served": 0,
+        "target": 310,
+        "reward": 0,
+        "log": []
+      },
+      "claim": {
+        "episode": "F3-31150",
+        "passed": false,
+        "reason": "bad schema",
+        "step": 1,
+        "served": 0,
+        "target": 310,
+        "reward": 0,
+        "log": []
+      }
+    }
+  }
+]

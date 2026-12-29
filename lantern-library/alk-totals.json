@@ -1,0 +1,30 @@
+{
+  "kit": "0.4.1",
+  "metric": "contains",
+  "totals": {
+    "planner": {
+      "runs": 210,
+      "checks": 630,
+      "positive": 630,
+      "covered": 210
+    },
+    "greedy": {
+      "runs": 210,
+      "checks": 630,
+      "positive": 551,
+      "covered": 131
+    },
+    "idle": {
+      "runs": 210,
+      "checks": 630,
+      "positive": 0,
+      "covered": 0
+    },
+    "claim": {
+      "runs": 210,
+      "checks": 630,
+      "positive": 0,
+      "covered": 0
+    }
+  }
+}

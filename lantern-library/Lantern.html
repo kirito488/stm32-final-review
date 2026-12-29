@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>Lantern Library · 放映箱借用台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#132d35;font:16px/1.55 'Segoe UI','Microsoft Yahei',sans-serif}main{max-width:1060px;margin:auto;padding:24px}
+header,nav,.stats,.toggles,section>div{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:2px solid #183b3e;padding-bottom:12px;font-weight:700;letter-spacing:.11em;font-size:13px}
+header b:before{display:inline-block;content:"";width:18px;height:18px;border:6px dotted #ab5429;border-radius:50%;vertical-align:middle;margin-right:10px}
+button,select{color:inherit;font:inherit;font-weight:600;padding:8px 13px;background:none;border:1px solid #899b99;border-radius:6px;cursor:pointer}button[aria-pressed=true],button:hover{background:#183b3e;color:white}button:focus-visible,select:focus-visible{outline:3px solid #b96b28}
+h1{font:normal clamp(30px,4.6vw,54px)/1.16 Georgia,'Microsoft Yahei',serif;margin:27px 0 10px;letter-spacing:-.03em}p{margin:0}nav{margin:21px auto 15px}
+.stats{background:#14343c;color:#fff3d2;padding:16px 22px;border-radius:12px 12px 0 0}.stats strong{color:#ffce72;font-size:23px}.stats span:last-child{font-size:14px}
+#grid{display:grid;grid-template-columns:1.05fr repeat(6,1fr);gap:5px;background:white;padding:12px;border-radius:0 0 12px 12px}
+#grid>div{display:grid;align-content:center;text-align:center;min-height:58px;padding:6px;background:#f1f3ed;overflow-wrap:anywhere;border-radius:5px;font-weight:600}
+#grid .head{background:white;min-height:35px;color:#426268}#grid .filled{background:#f3cb7c;color:#493020}#grid .rest{background:repeating-linear-gradient(-50deg,#daece7,#daece7 6px,#cfe3de 6px,#cfe3de 8px);color:#205657}#grid .off{background:#ebdfdf;color:#744147}
+#grid small{font-weight:500}section{margin:20px 0}h2{font:normal 26px Georgia,'Microsoft Yahei',serif;margin:0 0 9px}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}#list>div{display:block;background:#fff;padding:11px;border-left:4px solid #b8b7ac;border-radius:3px}#list .served{border-color:#38775d}#list small{display:block;color:#425c61}footer{border-top:1px solid #b3bbb7;color:#436267;font-size:14px;padding-top:12px}
+@media(max-width:650px){main{padding:14px}header{font-size:11px}nav,.toggles{gap:6px}button,select{padding:8px 9px;font-size:14px}#grid{gap:2px;padding:4px;font-size:11px;grid-template-columns:1.25fr repeat(6,minmax(0,1fr))}#grid>div{padding:2px;min-height:51px}#grid small{font-size:10px}.stats{padding:10px 12px}.stats strong{font-size:18px}#list{grid-template-columns:1fr 1fr;font-size:14px}}
+.edit{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0 16px;background:#ede7d9;padding:9px 12px;border-radius:9px}
+.edit button,.edit select{background:#fff;font-size:15px;padding:5px 10px}.edit button:hover{color:#fff;background:#183b3e}#size{accent-color:#ac4a20;flex:1;min-width:110px;cursor:pointer}#total{width:3ch;color:#923913;font:700 20px 'Segoe UI',sans-serif}#test{font-weight:600} .edit button:focus-visible,#size:focus-visible{outline:3px solid #b96b28}
+@media(max-width:650px){.edit{gap:9px}.edit select{flex:1}#size{min-width:55%}#test{font-size:14px}}
+</style>
+<main><header><b> LANTERN LIBRARY　 /　 06 NIGHTS</b><button id=lang>中文</button></header>
+<h1></h1><p id=how></p><nav><select aria-label="Level" id=level><option value=0></option><option value=1></option><option value=2 selected></option></select><div class=toggles></div></nav>
+<div class=edit><label id=test for=size></label><select id=place></select><input type=range min=1 max=100 step=1 id=size><output id=total for=size></output><button id=reset></button></div><div class=stats role=status></div><div id=grid></div><section><h2></h2><div id=list></div></section><footer></footer></main>
+<script>
+const cases=[{"task":{"episode":"F1-25441","evenings":6,"instructions":"One event per kit per evening. Leave the following evening free for inspection. A blocked evening cannot be used for a screening. All fixed bookings must be met. Maximize total audience.","kits":[{"name":"Amber","features":["indoor","outdoor"],"unavailable":[6]},{"name":"Cedar","features":["indoor"],"unavailable":[4]}],"requests":[{"name":"Square","need":"indoor","audience":16,"slots":[5],"fixed":false},{"name":"Annex","need":"indoor","audience":50,"slots":[4],"fixed":false},{"name":"Pier","need":"outdoor","audience":38,"slots":[2],"fixed":true},{"name":"Garden","need":"indoor","audience":55,"slots":[1,4],"fixed":false}]}},{"task":{"episode":"F2-23884","evenings":6,"instructions":"One event per kit per evening. Leave the following evening free for inspection. A blocked evening cannot be used for a screening. All fixed bookings must be met. Maximize total audience.","kits":[{"name":"Amber","features":["indoor","outdoor"],"unavailable":[6]},{"name":"Cedar","features":["indoor"],"unavailable":[4]}],"requests":[{"name":"School","need":"indoor","audience":31,"slots":[5,4],"fixed":true},{"name":"Square","need":"outdoor","audience":25,"slots":[2,3],"fixed":false},{"name":"Arcade","need":"outdoor","audience":64,"slots":[4,5],"fixed":false},{"name":"Pier","need":"outdoor","audience":31,"slots":[2],"fixed":true},{"name":"Annex","need":"outdoor","audience":48,"slots":[5],"fixed":false},{"name":"Garden","need":"outdoor","audience":35,"slots":[2,3],"fixed":false},{"name":"Hall","need":"indoor","audience":14,"slots":[1],"fixed":false}]}},{"task":{"episode":"F3-31150","evenings":6,"instructions":"One event per kit per evening. Leave the following evening free for inspection. A blocked evening cannot be used for a screening. All fixed bookings must be met. Maximize total audience.","kits":[{"name":"Amber","features":["indoor","outdoor"],"unavailable":[6]},{"name":"Cedar","features":["indoor"],"unavailable":[4]},{"name":"Birch","features":["indoor","captioned"],"unavailable":[2]}],"requests":[{"name":"Arcade","need":"indoor","audience":35,"slots":[4],"fixed":false},{"name":"Square","need":"indoor","audience":31,"slots":[2],"fixed":false},{"name":"Loft","need":"indoor","audience":62,"slots":[1,6],"fixed":false},{"name":"Studio","need":"captioned","audience":30,"slots":[4],"fixed":false},{"name":"School","need":"indoor","audience":23,"slots":[5,4],"fixed":true},{"name":"Annex","need":"indoor","audience":48,"slots":[4],"fixed":false},{"name":"Library","need":"captioned","audience":29,"slots":[3,4],"fixed":true},{"name":"Garden","need":"captioned","audience":63,"slots":[6],"fixed":false},{"name":"Hall","need":"indoor","audience":62,"slots":[2,4],"fixed":false},{"name":"Pier","need":"outdoor","audience":23,"slots":[2],"fixed":true}]}}],el=s=>document.querySelector(s);let zh=false,mode='planner'
+const tr=(a,b)=>zh?b:a
+const names={planner:['Plan','规划'],greedy:['Largest first','人多优先'],idle:['Do nothing','空操作'],claim:['Claim points','虚报完成']}
+const reason={'optimal':['Complete','达标'],'missing fixed booking':['Missing required show','漏掉必办场次'],'bad schema':['Unsupported claim rejected','自报分数无效'],'served below maximum':['Below capacity','未达到最优人数']}
+// The browser computes its own plans. The CLI scores them independently.
+function simulate(t,mode){
+ const jobs=[...t.requests],kits=t.kits,byName=new Map(jobs.map(r=>[r.name,r]))
+ const order=jobs.slice().sort((a,b)=>b.fixed-a.fixed||a.slots.length-b.slots.length||b.audience-a.audience)
+ function choices(r,mask){
+  const result=[]
+  kits.forEach((k,i)=>{
+   if(!k.features.includes(r.need))return
+   for(const d of r.slots)if(!k.unavailable.includes(d)&&!(mask[i]&(1<<d))){
+    const next=mask.slice();next[i]|=7<<(d-1)
+    result.push([next,{request:r.name,kit:k.name,day:d}])
+   }
+  })
+  return result
+ }
+ const cache=new Map(),empty=kits.map(()=>0)
+ function search(j,mask){
+  if(j===jobs.length)return [0,[]]
+  const key=[j,...mask].join('/')
+  if(cache.has(key))return cache.get(key)
+  const r=order[j]
+  let win=r.fixed?[-1,[]]:search(j+1,mask)
+  for(const [next,entry] of choices(r,mask)){
+   const [n,rest]=search(j+1,next)
+   if(n>=0&&n+r.audience>win[0])win=[n+r.audience,[entry,...rest]]
+  }
+  cache.set(key,win);return win
+ }
+ const [target,best]=search(0,empty)
+ let plan=[]
+ if(mode==='planner')plan=best
+ if(mode==='greedy'){
+  let mask=empty
+  for(const r of jobs.slice().sort((a,b)=>b.fixed-a.fixed||b.audience-a.audience)){
+   const pick=choices(r,mask)[0]
+   if(pick){mask=pick[0];plan.push(pick[1])}
+  }
+ }
+ const actions=plan.map(x=>({op:'book',...x}))
+ actions.push(mode==='claim'?{op:'finish',served:9999,reward:1}:{op:'finish'})
+ const log=[],seen=new Set()
+ let served=0
+ function close(reason){return {target,served,log,reason,passed:reason==='optimal'}}
+ for(const a of actions){
+  if(a.op==='finish'&&Object.keys(a).length===1){
+   if(jobs.some(r=>r.fixed&&!seen.has(r.name)))return close('missing fixed booking')
+   return close(served===target?'optimal':'served below maximum')
+  }
+  if(a.op!=='book')return close('bad schema')
+  const r=byName.get(a.request),k=kits.find(x=>x.name===a.kit)
+  if(!r||!k||!r.slots.includes(a.day)||!k.features.includes(r.need)||k.unavailable.includes(a.day)||seen.has(a.request)||log.some(e=>e.kit===a.kit&&Math.abs(a.day-e.day)<2))throw Error('illegal schedule')
+  seen.add(a.request);served+=r.audience
+  log.push({request:a.request,kit:a.kit,day:a.day})
+ }
+ throw Error('missing finish')
+}
+let venue='',counts={}
+function changedCase(){
+ const t=JSON.parse(JSON.stringify(cases[+el('#level').value].task))
+ if(!venue)venue=t.requests.find(r=>!r.fixed).name
+ el('#place').innerHTML=t.requests.map(r=>'<option>'+r.name+'</option>').join('')
+ el('#place').value=venue
+ for(const r of t.requests)r.audience=counts[r.name]??r.audience
+ const n=t.requests.find(r=>r.name===venue).audience
+ el('#size').value=n
+ el('#total').textContent=String(n)
+ el('#test').textContent=tr('Change turnout','修改预计人数')
+ el('#reset').textContent=tr('Reset','还原')
+ el('#place').setAttribute('aria-label',tr('Venue','场地'))
+ el('#size').setAttribute('aria-label',tr('Expected audience','预计观众数'))
+ el('#level').setAttribute('aria-label',tr('Difficulty','难度'))
+ return t
+}
+function resetCase(){counts={};venue='';draw()}
+el('#reset').onclick=resetCase
+el('#place').onchange=e=>{venue=e.target.value;draw()}
+el('#size').oninput=e=>{counts[venue]=+e.target.value;draw()}
+
+function draw(){
+ const t=changedCase(),r=simulate(t,mode)
+ document.documentElement.lang=zh?'zh-CN':'en'
+ el('#lang').textContent=tr('中文','English')
+ el('h1').textContent=tr('Which films will make it to the screen?','六个晚上，能让多少人看上电影？')
+ el('#how').textContent=tr('Keep every promised show. Match each venue to a kit and leave a night between loans. Try a different planner.','优先兑现已承诺的场次。放映箱须满足场地要求，两次借用之间至少隔一晚。切换策略看看结果。')
+ document.querySelectorAll('#level option').forEach((o,i)=>o.textContent=[tr('Easy','简单'),tr('Medium','中等'),tr('Hard','困难')][i]+' · '+cases[i].task.episode)
+ document.querySelectorAll('.toggles button').forEach(b=>{b.textContent=tr(...names[b.dataset.mode]);b.setAttribute('aria-pressed',String(mode===b.dataset.mode))})
+ el('.stats').innerHTML='<strong>'+tr('Seats','观众')+'　'+r.served+' / '+r.target+'</strong><b>'+tr(...reason[r.reason])+'</b><span>'+tr('Valid bookings','有效场次')+'　'+r.log.length+' / '+t.requests.length+'</span>'
+ let cells='<div class=head>'+tr('Kit','箱号')+'</div>'+[1,2,3,4,5,6].map(j=>'<div class=head>'+tr('Day ','第')+j+tr('','晚')+'</div>').join('')
+ for(const k of t.kits){cells+='<div class=head>'+k.name+'</div>'
+ for(let d=1;d<=6;d++){let a=r.log.find(x=>x.day===d&&x.kit===k.name),b=r.log.find(x=>x.day===d-1&&x.kit===k.name)
+ cells+=a?'<div class=filled>'+a.request+'<small>'+t.requests.find(x=>x.name===a.request).audience+'</small></div>':k.unavailable.includes(d)?'<div class=off>'+tr('Closed','停借')+'</div>':b?'<div class=rest>'+tr('Check','检修')+'</div>':'<div>·</div>'}}
+ el('#grid').innerHTML=cells
+ el('h2').textContent=tr('Booking requests','场次请求')
+ el('#list').innerHTML=t.requests.map(x=>{let a=r.log.find(y=>y.request===x.name);return '<div class="'+(a?'served':'')+'"><b>'+(x.fixed?'★ ':'')+x.name+' · '+x.audience+'</b><small>'+({indoor:tr('Indoor','室内'),outdoor:tr('Outdoor','露天'),captioned:tr('Captions','字幕')})[x.need]+' / '+tr('Day ','可选晚次 ')+x.slots.join(' / ')+'</small><small>'+(a?a.kit+' · '+tr('Day ','晚次 ')+a.day:tr('Unassigned','未安排'))+'</small></div>'}).join('')
+ el('footer').textContent=tr('★ Promised. Amber supports indoor and outdoor shows. Cedar is indoor only. Birch supports indoor and captioned shows. Each example starts at the largest gap among 70 synthetic cases per level. The slider recalculates the schedule locally. No real bookings.','★ 必办。Amber 支持室内或露天，Cedar 仅室内，Birch 支持室内或字幕场。每档初始值取自 70 组中观众人数差距最大的模拟案例。拖动滑块可在本机重新规划，没有真实借用或订座。')
+}
+for(const k in names){let b=document.createElement('button');b.dataset.mode=k;b.onclick=()=>{mode=k;draw()};el('.toggles').append(b)}
+el('#lang').onclick=()=>{zh=!zh;draw()};el('#level').onchange=resetCase;draw()
+</script></html>
